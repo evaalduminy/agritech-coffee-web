@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ShieldCheck,
   PhoneCall,
@@ -84,15 +85,11 @@ const SOCIAL_HOVER_STYLES = {
   youtube: 'hover:bg-red-600/10 hover:border-red-600/40 hover:text-red-600 dark:hover:text-red-400',
 };
 
-// مكوّن التذييل السفلي المتجاوب للمنصة (Footer) مع شريط شبكات التواصل ودعم كامل للترجمة
-export default function Footer({
-  onSelectTab = () => {},
-  onNavigateToDashboard = () => {},
-  onOpenFarmersModal = () => {},
-  onOpenSettings,
-}) {
+// مكوّن التذييل السفلي المتجاوب للمنصة مع روابط الصفحات المستقلة
+export default function Footer({ onOpenSettings }) {
   const { requireAuth } = useAuth();
   const { openSettings, t, isEnglish } = useSettings();
+  const navigate = useNavigate();
 
   // معالجة فتح الإعدادات إما عبر الخاصية الممررة أو سياق الإعدادات المباشر
   const handleOpenSettings = onOpenSettings || openSettings;
@@ -102,17 +99,10 @@ export default function Footer({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // معالجة اختيار أحد تصنيفات البن من روابط الفوتر
-  const handleQuickCategory = (tabId) => {
-    onSelectTab(tabId);
-    scrollToTop();
-  };
-
   // فتح صفحة الحساب بعد التحقق من المصادقة
   const handleAccountClick = () => {
     requireAuth(() => {
-      onNavigateToDashboard();
-      scrollToTop();
+      navigate('/profile');
     });
   };
 
@@ -129,17 +119,15 @@ export default function Footer({
       className="w-full overflow-x-hidden bg-surface-container-low border-t border-surface-container mt-space-xl text-start transition-colors"
     >
       <div className="max-w-7xl mx-auto px-margin py-space-xl">
-        
         {/* شبكة الأعمدة الأربعة الرئيسية */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl pb-space-lg">
-          
           {/* العمود الأول: هوية المنصة والرؤية وشبكات التواصل */}
           <div className="flex flex-col gap-space-sm text-start min-w-0">
-            {/* شعار المنصة الرسمي بمقاس ثابت ومنضبط في التذييل */}
             <BrandLogo
               size="md"
               showSubtitle={true}
               logoContainerClassName="w-11 h-11 shrink-0 rounded-full"
+              onClick={() => navigate('/')}
             />
 
             <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
@@ -186,57 +174,52 @@ export default function Footer({
             )}
           </div>
 
-          {/* العمود الثاني: الروابط السريعة وتصنيفات المحاصيل */}
+          {/* العمود الثاني: روابط المتجر وتصنيفات المحاصيل */}
           <div className="flex flex-col gap-space-sm text-start">
             <h3 className="font-headline-sm text-[16px] text-on-surface font-bold border-b border-surface-container pb-2">
               {t('footer.cropsTitle')}
             </h3>
             <nav className="flex flex-col gap-space-xs font-body-md text-body-md">
-              <button
-                type="button"
-                onClick={() => handleQuickCategory('home')}
-                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 cursor-pointer"
+              <Link
+                to="/store"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1"
               >
                 {t('footer.linkAll')}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickCategory('roasted-coffee')}
-                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 cursor-pointer"
+              </Link>
+              <Link
+                to="/store?category=roasted"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1"
               >
                 {t('footer.linkRoasted')}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickCategory('green-coffee')}
-                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 cursor-pointer"
+              </Link>
+              <Link
+                to="/store?category=green"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1"
               >
                 {t('footer.linkGreen')}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickCategory('special-blends')}
-                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 cursor-pointer"
+              </Link>
+              <Link
+                to="/store?category=blends"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1"
               >
                 {t('footer.linkBlends')}
-              </button>
+              </Link>
             </nav>
           </div>
 
-          {/* العمود الثالث: خدمات المنصة وإدارة الحساب */}
+          {/* العمود الثالث: صفحات المنصة وإدارة الحساب */}
           <div className="flex flex-col gap-space-sm text-start">
             <h3 className="font-headline-sm text-[16px] text-on-surface font-bold border-b border-surface-container pb-2">
               {t('footer.servicesTitle')}
             </h3>
             <nav className="flex flex-col gap-space-xs font-body-md text-body-md">
-              <button
-                type="button"
-                onClick={onOpenFarmersModal}
-                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 flex items-center gap-2 cursor-pointer"
+              <Link
+                to="/farmers"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 flex items-center gap-2"
               >
                 <PhoneCall className="w-4 h-4 text-primary" />
                 <span>{t('footer.linkFarmersPortal')}</span>
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={handleAccountClick}
@@ -245,6 +228,20 @@ export default function Footer({
                 <User className="w-4 h-4 text-primary" />
                 <span>{t('footer.linkAccount')}</span>
               </button>
+              <Link
+                to="/origins"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 flex items-center gap-2"
+              >
+                <ShieldCheck className="w-4 h-4 text-primary" />
+                <span>{t('navbar.origins')}</span>
+              </Link>
+              <Link
+                to="/contact"
+                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 flex items-center gap-2"
+              >
+                <Phone className="w-4 h-4 text-primary" />
+                <span>{t('navbar.contactUs')}</span>
+              </Link>
               <button
                 type="button"
                 onClick={handleOpenSettings}
@@ -253,13 +250,6 @@ export default function Footer({
                 <Sliders className="w-4 h-4 text-primary" />
                 <span>{t('footer.linkSettings')}</span>
               </button>
-              <a
-                href="#contact-footer"
-                className="text-start text-on-surface-variant hover:text-primary transition-colors py-1 flex items-center gap-2"
-              >
-                <ShieldCheck className="w-4 h-4 text-primary" />
-                <span>{t('footer.linkGuarantee')}</span>
-              </a>
             </nav>
           </div>
 
@@ -318,7 +308,6 @@ export default function Footer({
               <span>{t('footer.whatsappSupport')}</span>
             </a>
           </div>
-
         </div>
 
         {/* الشريط السفلي الأخير: حقوق الملكية وضمان المعاملات */}
@@ -340,7 +329,6 @@ export default function Footer({
             <ArrowUp className="w-4 h-4" />
           </button>
         </div>
-
       </div>
     </footer>
   );

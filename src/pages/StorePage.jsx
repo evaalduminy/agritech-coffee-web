@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PackageSearch, RotateCcw, Store } from 'lucide-react';
@@ -17,14 +17,8 @@ export default function StorePage({
   const { t, isEnglish } = useSettings();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // قراءة الفئة المحددة من رابط الصفحة أو اعتماد عرض كافة المحاصيل
-  const categoryFromUrl = searchParams.get('category') || 'all';
-  const [selectedCategory, setSelectedCategory] = useState(categoryFromUrl);
-
-  // مزامنة الفئة المختارة عند تغيّر معاملات الرابط
-  useEffect(() => {
-    setSelectedCategory(categoryFromUrl);
-  }, [categoryFromUrl]);
+  // قراءة الفئة المحددة مباشرة من معاملات الرابط
+  const selectedCategory = searchParams.get('category') || 'all';
 
   // حالة المحصول المحدد لفتح تفاصيله في النافذة المنبثقة
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -35,7 +29,6 @@ export default function StorePage({
 
   // تحديث الفئة ومزامنتها مع عنوان الرابط
   const handleSelectCategory = (categoryId) => {
-    setSelectedCategory(categoryId);
     if (categoryId === 'all') {
       setSearchParams({}, { replace: true });
     } else {
