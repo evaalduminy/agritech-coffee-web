@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Award,
   Mountain,
-  MessageSquare,
   CheckCircle2,
   MapPin,
   User,
@@ -17,6 +16,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { DEFAULT_WHATSAPP_PHONE } from '../../services/whatsapp';
 import BotVerification from '../common/BotVerification';
+import WhatsAppIcon from '../icons/WhatsAppIcon';
 
 // مكوّن نافذة خدمة المزارعين والتعاونيات الزراعية مع نموذج التوثيق والتحقق البشري
 export default function FarmersModal({ isOpen = false, onClose = () => {} }) {
@@ -241,7 +241,7 @@ export default function FarmersModal({ isOpen = false, onClose = () => {} }) {
                 disabled={!isBotVerified}
                 className="w-full py-3 px-4 rounded-xl bg-primary hover:bg-[#204613] text-white font-label-md text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-md active:scale-98 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               >
-                <MessageSquare className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
                 <span>
                   {isEnglish
                     ? 'Submit Farmer Application on WhatsApp'

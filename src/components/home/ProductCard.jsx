@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ShoppingBag, MessageSquare, Check } from 'lucide-react';
+import { ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useSettings } from '../../context/SettingsContext';
 import { openWhatsAppInquiry } from '../../services/whatsapp';
+import WhatsAppIcon from '../icons/WhatsAppIcon';
 
 // مكوّن بطاقة المحصول المستقل بتصميم متجاوب يدعم إضافة السلة المباشرة والاستفسار السريع عبر واتساب
 export default function ProductCard({
@@ -223,7 +224,7 @@ export default function ProductCard({
           onClick={handleInquiryClick}
           className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#31691D] text-white hover:bg-[#255215] hover:shadow-md dark:bg-emerald-700 dark:hover:bg-emerald-600 active:scale-95 transition-all text-center text-xs font-semibold cursor-pointer"
         >
-          <MessageSquare className="w-3.5 h-3.5" />
+          <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
           <span>{t('product.inquire')}</span>
         </button>
       </div>

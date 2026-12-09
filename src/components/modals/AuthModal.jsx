@@ -21,6 +21,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useSettings } from '../../context/SettingsContext';
 import { USE_MOCK_API } from '../../services/api';
 import BrandLogo from '../common/BrandLogo';
+import WhatsAppIcon from '../icons/WhatsAppIcon';
 
 // مكوّن نافذة تسجيل الدخول وإنشاء الحساب المنبثقة (AuthModal) مع دعم اللغتين
 export default function AuthModal() {
@@ -538,7 +539,7 @@ export default function AuthModal() {
                     }}
                     className="py-2.5 px-3 rounded-xl border border-primary-container/30 bg-primary-container/10 hover:bg-primary-container/20 text-primary dark:text-emerald-300 transition-colors flex items-center justify-center gap-2 text-xs font-bold cursor-pointer"
                   >
-                    <User className="w-4 h-4" />
+                    <WhatsAppIcon className="w-4 h-4 shrink-0" />
                     <span>{t('auth.viaWhatsApp')}</span>
                   </button>
                 </div>

@@ -5,7 +5,6 @@ import {
   X,
   Trash2,
   ShieldCheck,
-  MessageSquare,
   Lock,
   ArrowRight,
   User,
@@ -20,6 +19,7 @@ import { useSettings } from '../../context/SettingsContext';
 import { mockProducts, mockOrders } from '../../data/mockData';
 import { openWhatsApp } from '../../services/whatsapp';
 import { USE_MOCK_API, ordersApi } from '../../services/api';
+import WhatsAppIcon from '../icons/WhatsAppIcon';
 
 // مكوّن السلة الجانبية المنبثقة مع فرض تسجيل الدخول عند تأكيد الطلب وحفظ المعاملة
 export default function CartDrawer({ onBrowseProducts }) {
@@ -553,7 +553,7 @@ export default function CartDrawer({ onBrowseProducts }) {
                   {isSubmitting ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
                   ) : (
-                    <MessageSquare className="w-5 h-5" />
+                    <WhatsAppIcon className="w-5 h-5 shrink-0" />
                   )}
                   <span>{isSubmitting ? (isEnglish ? 'Submitting order...' : 'جاري تأكيد الطلب...') : t('cart.confirmWhatsApp')}</span>
                 </button>

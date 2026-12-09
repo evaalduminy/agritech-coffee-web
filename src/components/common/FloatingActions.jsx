@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { openWhatsAppSupport } from '../../services/whatsapp';
+import WhatsAppIcon from '../icons/WhatsAppIcon';
 
 // مكوّن الأزرار العائمة الذكية: زر دعم واتساب بفقاعة تفاعلية وشارة إشعار وزر العودة للأعلى
 export default function FloatingActions() {
@@ -82,7 +83,7 @@ export default function FloatingActions() {
             aria-label={isEnglish ? 'Chat with us on WhatsApp' : 'تحدث معنا عبر الواتساب'}
             className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-[#25D366]/30 flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95"
           >
-            <MessageCircle className="w-6 h-6 sm:w-7 sm:h-7" />
+            <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
 
             {/* شارة إشعار حمراء صغيرة تحمل الرقم 1 في الزاوية العلوية */}
             <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-[#E53935] text-white text-[11px] font-black flex items-center justify-center shadow-md border-2 border-white dark:border-[#111411]">
