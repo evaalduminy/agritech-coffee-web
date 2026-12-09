@@ -7,7 +7,7 @@ import WhatsAppIcon from '../icons/WhatsAppIcon';
 
 // مكوّن الأزرار العائمة الذكية: زر دعم واتساب بفقاعة تفاعلية وشارة إشعار وزر العودة للأعلى
 export default function FloatingActions() {
-  const { t, isEnglish } = useSettings();
+  const { t } = useSettings();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   // مراقبة تمرير الصفحة لإظهار زر العودة للأعلى بعد تجاوز 350 بكسل
@@ -68,7 +68,7 @@ export default function FloatingActions() {
             <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#25D366]" />
           </span>
           <span className="text-xs font-bold whitespace-nowrap">
-            {isEnglish ? 'Chat with us on WhatsApp' : 'تحدث معنا عبر الواتساب'}
+            {t('floating.whatsappSupport')}
           </span>
         </div>
 
@@ -80,7 +80,7 @@ export default function FloatingActions() {
           <button
             type="button"
             onClick={handleWhatsAppClick}
-            aria-label={isEnglish ? 'Chat with us on WhatsApp' : 'تحدث معنا عبر الواتساب'}
+            aria-label={t('floating.whatsappSupport')}
             className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-xl shadow-[#25D366]/30 flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95"
           >
             <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />

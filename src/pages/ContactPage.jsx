@@ -270,7 +270,7 @@ export default function ContactPage() {
                 className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors shadow-sm"
               >
                 <WhatsAppIcon className="w-4 h-4 shrink-0" />
-                <span>{isEnglish ? 'Instant WhatsApp Chat' : 'محادثة فورية عبر واتساب'}</span>
+                <span>{isEnglish ? 'Contact via WhatsApp' : 'التواصل عبر واتساب'}</span>
               </a>
             </div>
 

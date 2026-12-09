@@ -214,10 +214,6 @@ export const translations = {
       tabReservations: 'حجوزاتي للمحاصيل',
       tabAddress: 'بياناتي وعناوين التوصيل',
       logout: 'تسجيل الخروج',
-      advisorTitle: 'مستشارك الزراعي الميداني',
-      advisorSubtitle: 'جاهز للرد على استفسارات الجودة والشحن',
-      advisorDesc: 'هل تحتاج لتنسيق فحص معملي لحبوب القهوة أو تتبع شحنة جبلية مباشرة من المزرعة؟',
-      advisorWhatsApp: 'محادثة المهندس عبر واتساب',
       historyTitle: 'سجل الطلبات والحجوزات الأخيرة',
       historyDesc: 'متابعة دقيقة لكل كيس قهوة محمص أو حبوب خضراء مباشرة من الحقول',
       filterAll: 'الكل',
@@ -278,7 +274,7 @@ export const translations = {
       contactTitle: 'التواصل والدعم الميداني',
       location: SITE_CONFIG.contact.location.ar,
       workHours: SITE_CONFIG.contact.workingHours.ar,
-      whatsappSupport: 'محادثة فورية عبر واتساب',
+      whatsappSupport: 'التواصل عبر واتساب',
       followUs: 'تابعنا على المنصات:',
       copyright: `© ${SITE_CONFIG.brand.year} ${SITE_CONFIG.brand.name}. جميع الحقوق محفوظة.`,
       noGatewayNotice: 'تأكيد الطلب والحجز يتم مباشرة عبر واتساب مع المزارعين بدون بوابات دفع إلكتروني.',
@@ -405,7 +401,7 @@ export const translations = {
 
     // 15. الأزرار العائمة الذكية (Floating Actions)
     floating: {
-      whatsappSupport: 'محادثة الدعم الفوري',
+      whatsappSupport: 'التواصل عبر واتساب',
       whatsappTooltip: 'تواصل مع خدمة العملاء عبر واتساب',
       scrollToTop: 'العودة للأعلى',
       supportMessage: `مرحباً، أود الاستفسار عن منصة ${SITE_CONFIG.brand.name} وخدمات المحاصيل`,
@@ -620,10 +616,6 @@ export const translations = {
       tabReservations: 'My Crop Reservations',
       tabAddress: 'My Delivery Addresses',
       logout: 'Sign Out',
-      advisorTitle: 'Field Agricultural Agronomist',
-      advisorSubtitle: 'Ready to assist with grading & harvest dispatch',
-      advisorDesc: 'Need a certified cupping lab report or want to track mountain lot delivery directly from the plantation?',
-      advisorWhatsApp: 'Chat with Agronomist on WhatsApp',
       historyTitle: 'Recent Orders & Reservations History',
       historyDesc: 'Precise tracking for every roasted micro-lot or raw green cherry sack from the fields',
       filterAll: 'All',
@@ -684,7 +676,7 @@ export const translations = {
       contactTitle: 'Contact & Field Support',
       location: SITE_CONFIG.contact.location.en,
       workHours: SITE_CONFIG.contact.workingHours.en,
-      whatsappSupport: 'Instant WhatsApp Assistance',
+      whatsappSupport: 'Contact via WhatsApp',
       followUs: 'Follow Us:',
       copyright: `© ${SITE_CONFIG.brand.year} ${SITE_CONFIG.brand.name}. All rights reserved.`,
       noGatewayNotice: 'Order and reservation confirmation is conducted directly with farmers via WhatsApp without electronic payment gateways.',
@@ -811,7 +803,7 @@ export const translations = {
 
     // 15. Floating Smart Actions
     floating: {
-      whatsappSupport: 'Instant Support Chat',
+      whatsappSupport: 'Contact via WhatsApp',
       whatsappTooltip: 'Contact customer service on WhatsApp',
       scrollToTop: 'Back to Top',
       supportMessage: `Hello, I would like to inquire about ${SITE_CONFIG.brand.name} and crop services`,
