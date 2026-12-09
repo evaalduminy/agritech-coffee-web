@@ -1,16 +1,27 @@
 import { useState, useEffect } from 'react';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Lock, LogIn } from 'lucide-react';
 import GlobalInteractiveBackground from './components/common/GlobalInteractiveBackground';
 import FloatingActions from './components/common/FloatingActions';
 import Navbar from './components/layout/Navbar';
-import TabLoader from './components/layout/TabLoader';
 import Footer from './components/layout/Footer';
 import CartDrawer from './components/modals/CartDrawer';
 import FlyToCartOverlay from './components/common/FlyToCartOverlay';
 import SettingsDrawer from './components/modals/SettingsDrawer';
 import AuthModal from './components/modals/AuthModal';
-import FarmersModal from './components/modals/FarmersModal';
 import HomePage from './pages/HomePage';
+import StorePage from './pages/StorePage';
+import OriginsPage from './pages/OriginsPage';
+import ContactPage from './pages/ContactPage';
+import FarmersPage from './pages/FarmersPage';
 import BuyerDashboard from './pages/BuyerDashboard';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
@@ -25,52 +36,74 @@ import {
   formatApiProduct,
 } from './services/api';
 
-// خريطة مطابقة معرفات تبويبات شريط التنقل بفئات التصفية
-const TAB_TO_CATEGORY_MAP = {
-  home: 'all',
-  crops: 'all',
-  origins: 'all',
-  'roasted-coffee': 'roasted',
-  'green-coffee': 'green',
-  'special-blends': 'blends',
-  contact: 'all',
-};
+// مكوّن التمرير التلقائي لأعلى الصفحة عند الانتقال بين المسارات
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
 
-// خريطة عكسية لمطابقة الفئة بالتبويب في الشريط العلوي
-const CATEGORY_TO_TAB_MAP = {
-  all: 'home',
-  roasted: 'crops',
-  green: 'crops',
-  blends: 'crops',
-  haraz: 'crops',
-  matari: 'crops',
-};
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname, search]);
 
-// المكوّن الداخلي للتطبيق بعد تغليفه بمزودات السياق
+  return null;
+}
+
+// غلاف صفحة حساب المشتري للتحقق من الجلسة وإتاحة تسجيل الدخول المباشر عند زيارة الرابط
+function ProfileRoute({ onReturnToStore }) {
+  const { user, requireAuth } = useAuth();
+  const { isEnglish, t } = useSettings();
+
+  if (user) {
+    return <BuyerDashboard onReturnToStore={onReturnToStore} />;
+  }
+
+  return (
+    <div className="w-full py-16 px-margin min-h-[65vh] flex items-center justify-center">
+      <div className="max-w-md w-full rounded-3xl bg-white dark:bg-[#122019] border border-[#DCE5D8] dark:border-emerald-900/40 p-7 text-center shadow-sm space-y-4">
+        <div className="w-14 h-14 rounded-2xl bg-[#E9F2E4] dark:bg-[#162820] text-[#31691D] dark:text-[#7BC662] flex items-center justify-center mx-auto">
+          <Lock className="w-6 h-6" />
+        </div>
+        <h1 className="font-headline-sm text-xl font-bold text-[#1A2B15] dark:text-white">
+          {isEnglish ? 'Sign In to View Your Account' : 'سجّل الدخول لعرض حسابك'}
+        </h1>
+        <p className="text-xs sm:text-sm text-[#556650] dark:text-gray-300 leading-relaxed">
+          {isEnglish
+            ? 'Please sign in to access your profile details and track your orders and reservations.'
+            : 'يرجى تسجيل الدخول لاستعراض بياناتك الأساسية ومتابعة سجل طلباتك وحجوزاتك.'}
+        </p>
+        <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={() => requireAuth(() => {})}
+            className="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-[#31691D] hover:bg-[#255215] text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          >
+            <LogIn className="w-4 h-4" />
+            <span>{t('navbar.login')}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onReturnToStore}
+            className="w-full sm:w-auto py-2.5 px-4 rounded-xl bg-[#F4F7F2] hover:bg-[#DCE5D8] dark:bg-[#162820] dark:hover:bg-[#1f372c] text-[#1A2B15] dark:text-white text-sm font-semibold transition-colors cursor-pointer"
+          >
+            {t('dashboard.returnToStore')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// المكوّن الداخلي للتطبيق مع المسارات المستقلة لكل صفحة
 function AppContent() {
   const { openSettings, isEnglish } = useSettings();
   const { user } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   // مزامنة عنوان المتصفح مع اسم المنصة والشعار الفرعي حسب اللغة النشطة
   useEffect(() => {
     const lang = isEnglish ? 'en' : 'ar';
     document.title = `${SITE_CONFIG.brand.name} | ${SITE_CONFIG.brand.subtitle[lang]}`;
   }, [isEnglish]);
-
-  // حالة العرض الحالي: المتجر الرئيسي أو لوحة حساب المشتري
-  const [currentView, setCurrentView] = useState('home');
-
-  // حالة التبويب النشط في شريط التنقل
-  const [activeTab, setActiveTab] = useState('home');
-
-  // حالة فئة التصفية المحددة في المتجر
-  const [selectedCategory, setSelectedCategory] = useState('all');
-
-  // حالة مؤشر التحميل والانتقال
-  const [isLoading, setIsLoading] = useState(false);
-
-  // حالة نافذة خدمة المزارعين والتعاونيات المنبثقة
-  const [isFarmersModalOpen, setIsFarmersModalOpen] = useState(false);
 
   // قائمة المنتجات المعروضة في المتجر (محاكاة أو من خادم Laravel)
   const [products, setProducts] = useState(mockProducts);
@@ -99,181 +132,9 @@ function AppContent() {
     };
   }, []);
 
-  // دالة فتح نافذة خدمة المزارعين
-  const handleOpenFarmersModal = () => {
-    setIsFarmersModalOpen(true);
-  };
-
-  // دالة إغلاق نافذة خدمة المزارعين
-  const handleCloseFarmersModal = () => {
-    setIsFarmersModalOpen(false);
-  };
-
-  // دالة تغيير التبويب من الشريط العلوي مع تفعيل تأثير التحميل والتمرير السلس
-  const handleTabChange = (newTab) => {
-    // 1. التمرير إلى قسم تواصل معنا في الفوتر
-    if (newTab === 'contact') {
-      if (currentView !== 'home') {
-        setIsLoading(true);
-        setTimeout(() => {
-          setCurrentView('home');
-          setActiveTab('contact');
-          setIsLoading(false);
-          setTimeout(() => {
-            const footer = document.getElementById('contact-footer');
-            if (footer) footer.scrollIntoView({ behavior: 'smooth' });
-          }, 150);
-        }, 350);
-      } else {
-        setActiveTab('contact');
-        const footer = document.getElementById('contact-footer');
-        if (footer) footer.scrollIntoView({ behavior: 'smooth' });
-      }
-      return;
-    }
-
-    // 2. التمرير إلى قسم المتجر والمحاصيل
-    if (newTab === 'crops') {
-      if (currentView !== 'home') {
-        setIsLoading(true);
-        setTimeout(() => {
-          setCurrentView('home');
-          setActiveTab('crops');
-          setIsLoading(false);
-          setTimeout(() => {
-            const cropsSection = document.getElementById('coffee-products');
-            if (cropsSection) cropsSection.scrollIntoView({ behavior: 'smooth' });
-          }, 150);
-        }, 350);
-      } else {
-        setActiveTab('crops');
-        const cropsSection = document.getElementById('coffee-products');
-        if (cropsSection) cropsSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      return;
-    }
-
-    // 3. التمرير إلى قسم المصادر والمزارعون
-    if (newTab === 'origins') {
-      if (currentView !== 'home') {
-        setIsLoading(true);
-        setTimeout(() => {
-          setCurrentView('home');
-          setActiveTab('origins');
-          setIsLoading(false);
-          setTimeout(() => {
-            const originsSection = document.getElementById('platform-features');
-            if (originsSection) originsSection.scrollIntoView({ behavior: 'smooth' });
-          }, 150);
-        }, 350);
-      } else {
-        setActiveTab('origins');
-        const originsSection = document.getElementById('platform-features');
-        if (originsSection) originsSection.scrollIntoView({ behavior: 'smooth' });
-      }
-      return;
-    }
-
-    // 4. التمرير إلى أعلى الصفحة للرئيسية
-    if (newTab === 'home') {
-      if (currentView !== 'home') {
-        setIsLoading(true);
-        setTimeout(() => {
-          setCurrentView('home');
-          setActiveTab('home');
-          setIsLoading(false);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 350);
-      } else {
-        setActiveTab('home');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      return;
-    }
-
-    if (newTab === activeTab && currentView === 'home') return;
-
-    // إظهار TabLoader للتبويبات العامة
-    setIsLoading(true);
-
-    setTimeout(() => {
-      setActiveTab(newTab);
-      setCurrentView('home');
-      const matchingCategory = TAB_TO_CATEGORY_MAP[newTab] || 'all';
-      setSelectedCategory(matchingCategory);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 350);
-
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 850);
-  };
-
-  // دالة الانتقال إلى لوحة حساب المشتري مع مؤشر التحميل المتدرج
-  const handleNavigateToDashboard = () => {
-    if (currentView === 'dashboard') return;
-
-    // 1. إظهار TabLoader فوراً
-    setIsLoading(true);
-
-    // 2. بعد 350ms يتم التبديل للوحة الحساب ونقل التمرير للأعلى
-    setTimeout(() => {
-      setCurrentView('dashboard');
-      setActiveTab('dashboard');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 350);
-
-    // 3. بعد 850ms يتم إخفاء مؤشر التحميل بنعومة
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 850);
-  };
-
-  // دالة العودة من حساب المشتري إلى واجهة المتجر الرئيسية بتوقيت متدرج
-  const handleReturnToStore = () => {
-    // 1. إظهار TabLoader فوراً
-    setIsLoading(true);
-
-    // 2. بعد 350ms يتم التبديل للمتجر ونقل التمرير للأعلى
-    setTimeout(() => {
-      setCurrentView('home');
-      setActiveTab('home');
-      setSelectedCategory('all');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }, 350);
-
-    // 3. بعد 850ms يتم إخفاء مؤشر التحميل بنعومة
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 850);
-  };
-
-  // دالة تغيير الفئة من أزرار الفلترة المباشرة داخل الصفحة الرئيسية
-  const handleSelectCategory = (categoryId) => {
-    setSelectedCategory(categoryId);
-    // مزامنة التبويب في الشريط العلوي
-    const matchingTab = CATEGORY_TO_TAB_MAP[categoryId] || 'home';
-    setActiveTab(matchingTab);
-  };
-
-  // دالة تصفح المحاصيل من أي مكان مع التبديل الفوري للصفحة الرئيسية والتمرير السلس لقسم المتجر
+  // دالة الانتقال المباشر إلى صفحة المتجر من السلة أو حساب المشتري
   const handleBrowseProducts = () => {
-    if (currentView !== 'home') {
-      setCurrentView('home');
-      setActiveTab('crops');
-      setTimeout(() => {
-        const cropsSection = document.getElementById('coffee-products');
-        if (cropsSection) {
-          cropsSection.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 120);
-    } else {
-      setActiveTab('crops');
-      const cropsSection = document.getElementById('coffee-products');
-      if (cropsSection) {
-        cropsSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    navigate('/store');
   };
 
   // دالة الطلب المباشر عبر واتساب لمحصول فردي
@@ -305,18 +166,15 @@ function AppContent() {
           notes: orderNotes,
         });
 
-        // اعتماد رقم الطلب الحقيقي الصادر من خادم Laravel
         if (res?.data?.id) {
           singleOrder.id = `ORD-${res.data.id}`;
         } else if (res?.order_id) {
           singleOrder.id = `ORD-${res.order_id}`;
         }
 
-        // إشعار باقي الواجهات لتحديث سجل الطلبات
         window.dispatchEvent(new CustomEvent('orders_updated'));
       } catch (err) {
         console.error('تعذر حفظ طلب الحجز في خادم Laravel:', err);
-        // منع فتح واتساب في حال فشل الطلب من الخادم
         alert(
           err?.message ||
             (isEnglish
@@ -327,7 +185,6 @@ function AppContent() {
       }
     }
 
-    // إرسال بيانات العميل الحقيقية أو القيم الافتراضية الرسمية
     const customerInfo = {
       name: user?.name || (isEnglish ? 'Website Guest' : 'زائر عبر الموقع'),
       phone: user?.phone || user?.emailOrPhone || (isEnglish ? 'To be confirmed' : 'يُحدَّد عند التواصل'),
@@ -340,96 +197,91 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-[#F4F7F2] dark:bg-[#111411] text-[#1A2B15] dark:text-[#e2e5e0] flex flex-col font-sans transition-colors duration-200 relative overflow-x-hidden">
+      {/* التمرير التلقائي لأعلى الصفحة عند كل تنقل */}
+      <ScrollToTop />
+
       {/* 0. الخلفية التفاعلية الشاملة لكامل المنصة */}
       <GlobalInteractiveBackground />
 
-      {/* 1. الشريط العلوي الثابت */}
-      <Navbar
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        onProfileClick={handleNavigateToDashboard}
-        onOpenFarmersModal={handleOpenFarmersModal}
-      />
+      {/* 1. الشريط العلوي الثابت بمسارات الصفحات المستقلة */}
+      <Navbar />
 
-      {/* 2. شاشة مؤشر التحميل والانتقال */}
-      <TabLoader isLoading={isLoading} />
-
-      {/* 3. نافذة السلة الجانبية المنزلقة */}
+      {/* 2. نافذة السلة الجانبية المنزلقة */}
       <CartDrawer onBrowseProducts={handleBrowseProducts} />
 
       {/* طبقة تأثير طيران المنتج نحو السلة */}
       <FlyToCartOverlay />
 
-      {/* 4. لوحة إعدادات المنصة والمظهر الجانبية */}
+      {/* 3. لوحة إعدادات المنصة والمظهر الجانبية */}
       <SettingsDrawer />
 
-      {/* 5. نافذة تسجيل الدخول وإنشاء الحساب المنبثقة */}
+      {/* 4. نافذة تسجيل الدخول وإنشاء الحساب المنبثقة */}
       <AuthModal />
 
-      {/* 6. نافذة خدمة المزارعين والتعاونيات الزراعية المنبثقة */}
-      <FarmersModal
-        isOpen={isFarmersModalOpen}
-        onClose={handleCloseFarmersModal}
-      />
-
-      {/* 7. عرض الصفحة الرئيسية أو لوحة حساب المشتري مع انتقال حركي ناعم فوق الخلفية التفاعلية */}
+      {/* 5. محتوى الصفحة النشطة وفق المسار المحدد */}
       <main className="flex-1 pt-24 sm:pt-28 relative z-10">
         <AnimatePresence mode="wait">
-          {currentView === 'home' ? (
-            <motion.div
-              key="home-page-view"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-            >
-              <HomePage
-                products={products}
-                selectedCategory={selectedCategory}
-                onSelectCategory={handleSelectCategory}
-                onWhatsAppOrder={handleWhatsAppOrder}
-                onOpenFarmersModal={handleOpenFarmersModal}
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+          >
+            <Routes location={location}>
+              <Route
+                path="/"
+                element={
+                  <HomePage
+                    products={products}
+                    onWhatsAppOrder={handleWhatsAppOrder}
+                  />
+                }
               />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="buyer-dashboard-view"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
-            >
-              <BuyerDashboard onReturnToStore={handleReturnToStore} />
-            </motion.div>
-          )}
+              <Route
+                path="/store"
+                element={
+                  <StorePage
+                    products={products}
+                    onWhatsAppOrder={handleWhatsAppOrder}
+                  />
+                }
+              />
+              <Route path="/origins" element={<OriginsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/farmers" element={<FarmersPage />} />
+              <Route
+                path="/profile"
+                element={<ProfileRoute onReturnToStore={handleBrowseProducts} />}
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </motion.div>
         </AnimatePresence>
       </main>
 
-      {/* 8. التذييل السفلي للمنصة فوق الخلفية التفاعلية */}
+      {/* 6. التذييل السفلي للمنصة */}
       <div className="relative z-10">
-        <Footer
-          onSelectTab={handleTabChange}
-          onNavigateToDashboard={handleNavigateToDashboard}
-          onOpenFarmersModal={handleOpenFarmersModal}
-          onOpenSettings={openSettings}
-        />
+        <Footer onOpenSettings={openSettings} />
       </div>
 
-      {/* 9. الأزرار العائمة الذكية (دعم واتساب الفوري والعودة للأعلى) */}
+      {/* 7. الأزرار العائمة الذكية */}
       <FloatingActions />
     </div>
   );
 }
 
-// المكوّن الجذري للتطبيق مغلّف بمزودي الإعدادات والمصادقة وسلة الطلبات
+// المكوّن الجذري للتطبيق مغلّف بموجّه المسارات ومزودي السياق
 export default function App() {
   return (
-    <SettingsProvider>
-      <AuthProvider>
-        <CartProvider>
-          <AppContent />
-        </CartProvider>
-      </AuthProvider>
-    </SettingsProvider>
+    <BrowserRouter>
+      <SettingsProvider>
+        <AuthProvider>
+          <CartProvider>
+            <AppContent />
+          </CartProvider>
+        </AuthProvider>
+      </SettingsProvider>
+    </BrowserRouter>
   );
 }

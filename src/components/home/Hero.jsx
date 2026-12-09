@@ -18,7 +18,7 @@ import { mockProducts } from '../../data/mockData';
 // مكوّن الواجهة الترحيبية العصري المفتوح بمجسم هاتف ثلاثي الأبعاد وكرات زجاجية وإحصائيات عائمة
 export default function Hero({
   onSelectProduct = () => {},
-  _onOpenFarmersModal = () => {},
+  onBrowseStore,
 }) {
   const { t, settings, isEnglish } = useSettings();
   const heroBg = settings?.heroBackground || 'ambient';
@@ -91,8 +91,12 @@ export default function Hero({
     setPhoneGlare((prev) => ({ ...prev, opacity: 0 }));
   };
 
-  // دالة التمرير السلس إلى شبكة المحاصيل
+  // دالة الانتقال إلى صفحة المتجر أو التمرير السلس إلى شبكة المحاصيل
   const handleScrollToProducts = () => {
+    if (typeof onBrowseStore === 'function') {
+      onBrowseStore();
+      return;
+    }
     const productsSection = document.getElementById('coffee-products');
     if (productsSection) {
       productsSection.scrollIntoView({ behavior: 'smooth' });
