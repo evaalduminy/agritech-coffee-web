@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { ShoppingBag, Check } from 'lucide-react';
+import { ShoppingBag, Check, MapPin } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useSettings } from '../../context/SettingsContext';
 import { openWhatsAppInquiry } from '../../services/whatsapp';
@@ -81,6 +81,7 @@ export default function ProductCard({
   // اختيار الحقول المناسبة بحسب اللغة الحالية مع بدائل احتياطية موثوقة
   const displayName = isEnglish ? (product.name_en || product.name) : product.name;
   const displayBadge = isEnglish ? (product.badge_en || product.badge) : product.badge;
+  const displayOrigin = isEnglish ? (product.origin_en || product.origin) : product.origin;
   const displayDesc = isEnglish ? (product.description_en || product.description) : product.description;
 
   // استخراج السطر الفرعي العام سواء كان للبن أو لأي محصول زراعي آخر
@@ -142,7 +143,7 @@ export default function ProductCard({
             }
           : undefined
       }
-      className="relative group cursor-pointer flex flex-col justify-between bg-white/80 dark:bg-[#122019]/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out border border-[#DCE5D8] dark:border-emerald-400/15 hover:border-[#31691D]/30 text-start"
+      className="relative group cursor-pointer flex flex-col justify-between bg-white dark:bg-[#1B221E] rounded-2xl overflow-hidden shadow-md shadow-emerald-950/5 dark:shadow-lg dark:shadow-black/25 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 ease-out border border-emerald-950/10 dark:border-emerald-500/20 hover:border-emerald-600/40 dark:hover:border-emerald-400/40 text-start"
     >
       {/* لمعة ضوئية ناعمة تتبع المؤشر في وضع 3D Tilt */}
       {isTiltActive && (
@@ -164,8 +165,15 @@ export default function ProductCard({
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
           />
           {displayBadge && (
-            <div className="absolute top-2.5 right-2.5 bg-[#31691D] text-white px-2.5 py-0.5 rounded-lg text-xs shadow-sm font-semibold">
+            <div className="absolute top-2.5 rtl:right-2.5 ltr:left-2.5 bg-[#31691D] text-white px-2.5 py-0.5 rounded-lg text-xs shadow-sm font-semibold">
               {displayBadge}
+            </div>
+          )}
+          {/* شارة المنطقة الزراعية بخلفية ضبابية في الزاوية السفلية للصورة */}
+          {displayOrigin && (
+            <div className="absolute bottom-2.5 rtl:right-2.5 ltr:left-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg backdrop-blur-md bg-black/55 text-white text-[11px] font-semibold shadow-sm border border-white/10">
+              <MapPin className="w-3 h-3 text-[#7BC662] shrink-0" />
+              <span className="truncate max-w-[160px]">{displayOrigin}</span>
             </div>
           )}
         </div>
@@ -181,9 +189,9 @@ export default function ProductCard({
             {displaySubtitle}
           </p>
 
-          {/* عرض السعر بالدولار والريال بتناسق خطي رشيق */}
-          <div className="flex items-baseline gap-1 pt-0.5">
-            <span className="text-base sm:text-lg text-[#31691D] dark:text-[#7BC662] font-extrabold">
+          {/* عرض السعر الأساسي ببروز واضح مع المقابل بالريال اليمني */}
+          <div className="flex items-baseline gap-1.5 pt-0.5">
+            <span className="text-lg sm:text-xl text-[#31691D] dark:text-[#7BC662] font-extrabold tracking-tight" dir="ltr">
               ${Number(product.price).toFixed(2)}
             </span>
             <span className="text-xs text-[#556650] dark:text-gray-400 font-normal">
@@ -197,32 +205,32 @@ export default function ProductCard({
         </div>
       </div>
 
-      {/* زرا الإجراءات المفصولة المدمجة: الإضافة للسلة والاستفسار السريع عبر واتساب */}
+      {/* زرا الإجراءات بتدرج واضح: أضف للسلة كزر أساسي واستفسار كزر ثانوي */}
       <div className="p-3.5 sm:p-4 pt-0 grid grid-cols-2 gap-2">
-        {/* زر الإضافة إلى سلة المحاصيل مع تنبيه مرئي خفيف */}
+        {/* الزر الأساسي البارز: إضافة المحصول إلى السلة */}
         <button
           type="button"
           onClick={handleAddClick}
-          className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-surface-container text-[#1A2B15] hover:bg-[#E9F2E4] hover:text-[#31691D] dark:text-emerald-300 dark:border dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/40 active:scale-95 transition-all text-center text-xs font-semibold cursor-pointer border border-transparent"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white shadow-sm hover:shadow-md active:scale-95 transition-all text-center text-xs font-bold cursor-pointer"
         >
           {isAdded ? (
             <>
-              <Check className="w-3.5 h-3.5 text-[#31691D] dark:text-[#7BC662]" />
-              <span className="text-[#31691D] dark:text-[#7BC662]">{t('product.added')}</span>
+              <Check className="w-3.5 h-3.5 text-white shrink-0" />
+              <span>{t('product.added')}</span>
             </>
           ) : (
             <>
-              <ShoppingBag className="w-3.5 h-3.5 text-[#31691D] dark:text-[#7BC662]" />
+              <ShoppingBag className="w-3.5 h-3.5 text-white shrink-0" />
               <span>{t('product.addToCart')}</span>
             </>
           )}
         </button>
 
-        {/* زر الاستفسار السريع عن المحصول عبر واتساب بالأخضر الزراعي المعتمد */}
+        {/* الزر الثانوي: الاستفسار السريع عن المحصول عبر واتساب */}
         <button
           type="button"
           onClick={handleInquiryClick}
-          className="flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-[#31691D] text-white hover:bg-[#255215] hover:shadow-md dark:bg-emerald-700 dark:hover:bg-emerald-600 active:scale-95 transition-all text-center text-xs font-semibold cursor-pointer"
+          className="flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl border border-emerald-700/35 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-800 dark:border-emerald-500/40 dark:bg-transparent dark:hover:bg-emerald-500/15 dark:text-emerald-300 active:scale-95 transition-all text-center text-xs font-semibold cursor-pointer"
         >
           <WhatsAppIcon className="w-3.5 h-3.5 shrink-0" />
           <span>{t('product.inquire')}</span>
