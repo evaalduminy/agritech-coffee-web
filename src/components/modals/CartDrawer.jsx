@@ -264,7 +264,7 @@ export default function CartDrawer({ onBrowseProducts }) {
             {/* 1. رأس السلة الجانبية */}
             <div className="p-5 border-b border-surface-container bg-surface-container-low flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-primary-container flex items-center justify-center text-on-primary shadow-sm">
+                <div className="w-11 h-11 rounded-2xl bg-[#E9F2E4] text-emerald-900 border border-[#31691D]/20 dark:bg-[#31691D]/30 dark:text-[#7BC662] dark:border-[#7BC662]/25 flex items-center justify-center shadow-sm">
                   <ShoppingBag className="w-6 h-6" />
                 </div>
                 <div>
@@ -272,7 +272,7 @@ export default function CartDrawer({ onBrowseProducts }) {
                     <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold">
                       {t('cart.title')}
                     </h2>
-                    <span className="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary dark:bg-white/10 dark:text-white dark:border-white/15 border border-transparent font-label-sm text-label-sm font-bold shadow-xs">
+                    <span className="px-2.5 py-0.5 rounded-full bg-primary text-white dark:bg-[#31691D] dark:text-white border border-transparent font-label-sm text-label-sm font-bold shadow-xs">
                       {totalCount} {totalCount === 1 ? t('cart.cropSingular') : t('cart.cropPlural')}
                     </span>
                   </div>

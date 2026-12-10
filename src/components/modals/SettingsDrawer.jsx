@@ -95,7 +95,7 @@ export default function SettingsDrawer() {
             {/* 1. ترويسة اللوحة الجانبية */}
             <div className="p-space-lg border-b border-surface-container flex items-center justify-between bg-surface-container-low shrink-0">
               <div className="flex items-center gap-space-sm">
-                <div className="w-10 h-10 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-xs">
+                <div className="w-10 h-10 rounded-xl bg-[#E9F2E4] text-emerald-900 border border-[#31691D]/20 dark:bg-[#31691D]/30 dark:text-[#7BC662] dark:border-[#7BC662]/25 flex items-center justify-center shadow-xs">
                   <Sliders className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">
@@ -156,7 +156,7 @@ export default function SettingsDrawer() {
                       onClick={() => updateSetting('themeMode', 'light')}
                       className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
                         settings.themeMode === 'light'
-                          ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                          ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                           : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                       }`}
                     >
@@ -170,7 +170,7 @@ export default function SettingsDrawer() {
                       onClick={() => updateSetting('themeMode', 'dark')}
                       className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
                         settings.themeMode === 'dark'
-                          ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                          ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                           : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                       }`}
                     >
@@ -193,7 +193,7 @@ export default function SettingsDrawer() {
                       onClick={() => updateSetting('language', 'ar')}
                       className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
                         settings.language === 'ar'
-                          ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                          ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                           : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                       }`}
                     >
@@ -207,7 +207,7 @@ export default function SettingsDrawer() {
                       onClick={() => updateSetting('language', 'en')}
                       className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl border text-sm font-bold transition-all cursor-pointer ${
                         settings.language === 'en'
-                          ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                          ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                           : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                       }`}
                     >
@@ -331,7 +331,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('buttonStyle', 'soft')}
                         className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.buttonStyle === 'soft'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -345,7 +345,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('buttonStyle', 'pill')}
                         className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.buttonStyle === 'pill'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -359,7 +359,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('buttonStyle', 'sharp')}
                         className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.buttonStyle === 'sharp'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -382,7 +382,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('heroBackground', 'particles')}
                         className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.heroBackground === 'particles'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -395,7 +395,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('heroBackground', 'ambient')}
                         className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.heroBackground === 'ambient'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -409,7 +409,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('heroBackground', 'minimal')}
                         className={`flex flex-col items-center justify-center py-2.5 px-2 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.heroBackground === 'minimal'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -431,7 +431,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('loaderStyle', 'logo')}
                         className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.loaderStyle === 'logo'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -445,7 +445,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('loaderStyle', 'bar')}
                         className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.loaderStyle === 'bar'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
@@ -459,7 +459,7 @@ export default function SettingsDrawer() {
                         onClick={() => updateSetting('loaderStyle', 'none')}
                         className={`flex flex-col items-center justify-center p-3 rounded-xl border text-center transition-all cursor-pointer ${
                           settings.loaderStyle === 'none'
-                            ? 'border-primary bg-primary-container text-on-primary shadow-xs'
+                            ? 'border-primary bg-primary text-white dark:bg-[#31691D] dark:border-[#7BC662]/40 dark:text-white shadow-xs'
                             : 'border-surface-container bg-surface-container-low text-on-surface-variant hover:bg-surface-container'
                         }`}
                       >
