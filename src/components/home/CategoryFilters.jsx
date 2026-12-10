@@ -2,7 +2,7 @@ import { Search, X, ArrowUpDown, RotateCcw, Package } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { CATEGORIES } from '../../data/mockData';
 
-// مكوّن شريط البحث والفلترة والفرز الموحّد لصفحة المتجر بتصميم متناسق مع بطاقات المحاصيل
+// مكوّن شريط البحث والفلترة والفرز الموحّد بألوان الهوية الكريمية والأخضر الزيتوني الأصيلة
 export default function CategoryFilters({
   selectedCategory = 'all',
   onSelectCategory = () => {},
@@ -20,12 +20,12 @@ export default function CategoryFilters({
   const hasActiveFilters = searchQuery.trim() !== '' || selectedCategory !== 'all' || sortBy !== 'featured';
 
   return (
-    <div className="w-full rounded-2xl bg-white dark:bg-[#1B221E] border border-emerald-950/10 dark:border-emerald-500/20 shadow-sm p-4 space-y-3.5 text-start transition-colors">
+    <div className="w-full rounded-2xl bg-[#F9FBF7] dark:bg-[#191F1A] border border-primary/15 dark:border-[#7BC662]/15 shadow-sm p-4 space-y-3.5 text-start transition-colors">
       {/* 1. الصف العلوي: حقل البحث الفوري + قائمة الفرز + شارة عدد المحاصيل */}
       <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
         {/* حقل البحث الفوري مع أيقونة داخلية وزر مسح سريع */}
         <div className="relative flex-1">
-          <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-emerald-900/50 dark:text-gray-400">
+          <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-primary/60 dark:text-[#7BC662]/70">
             <Search className="w-4 h-4" />
           </div>
           <input
@@ -33,14 +33,14 @@ export default function CategoryFilters({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t('filters.searchPlaceholder')}
-            className="w-full h-11 ps-10 pe-10 rounded-xl bg-[#F4F7F2]/70 dark:bg-[#131815] border border-emerald-950/15 dark:border-emerald-500/20 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20 text-xs sm:text-sm text-[#1A2B15] dark:text-white placeholder:text-[#556650]/70 dark:placeholder:text-gray-400 transition-all"
+            className="w-full h-11 ps-10 pe-10 rounded-xl bg-surface/80 dark:bg-[#121713] border border-primary/15 dark:border-[#7BC662]/20 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 dark:focus:border-[#7BC662]/60 dark:focus:ring-[#7BC662]/15 text-xs sm:text-sm text-on-surface dark:text-[#e2e5e0] placeholder:text-on-surface-variant/70 dark:placeholder:text-[#9ea699]/70 transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label={isEnglish ? 'Clear search' : 'مسح البحث'}
-              className="absolute inset-y-0 end-0 flex items-center pe-3 text-[#556650] hover:text-emerald-800 dark:text-gray-400 dark:hover:text-white transition-colors cursor-pointer"
+              className="absolute inset-y-0 end-0 flex items-center pe-3 text-on-surface-variant hover:text-primary dark:text-[#9ea699] dark:hover:text-[#7BC662] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -50,11 +50,11 @@ export default function CategoryFilters({
         {/* قائمة الفرز وعداد النتائج وزر إعادة الضبط بنفس ارتفاع حقل البحث */}
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
           {/* قائمة الفرز المتطابقة بارتفاع وشكل حقل البحث */}
-          <div className="flex-1 sm:flex-none h-11 inline-flex items-center gap-2 px-3.5 rounded-xl bg-[#F4F7F2]/70 dark:bg-[#131815] border border-emerald-950/15 dark:border-emerald-500/20 focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-600/15 transition-all">
-            <ArrowUpDown className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+          <div className="flex-1 sm:flex-none h-11 inline-flex items-center gap-2 px-3.5 rounded-xl bg-surface/80 dark:bg-[#121713] border border-primary/15 dark:border-[#7BC662]/20 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 transition-all">
+            <ArrowUpDown className="w-4 h-4 text-primary dark:text-[#7BC662] shrink-0" />
             <label
               htmlFor="products-sort-select"
-              className="text-xs text-[#556650] dark:text-gray-400 font-medium hidden lg:inline whitespace-nowrap"
+              className="text-xs text-on-surface-variant dark:text-[#9ea699] font-medium hidden lg:inline whitespace-nowrap"
             >
               {t('filters.sortByLabel')}
             </label>
@@ -62,23 +62,23 @@ export default function CategoryFilters({
               id="products-sort-select"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value)}
-              className="w-full sm:w-auto bg-transparent text-xs sm:text-sm font-semibold text-[#1A2B15] dark:text-gray-100 focus:outline-none cursor-pointer pe-1"
+              className="w-full sm:w-auto bg-transparent text-xs sm:text-sm font-semibold text-on-surface dark:text-[#e2e5e0] focus:outline-none cursor-pointer pe-1"
             >
-              <option value="featured" className="bg-white text-[#1A2B15] dark:bg-[#1B221E] dark:text-white">
+              <option value="featured" className="bg-[#F9FBF7] text-[#1A2B15] dark:bg-[#191F1A] dark:text-[#e2e5e0]">
                 {t('filters.sortFeatured')}
               </option>
-              <option value="price-asc" className="bg-white text-[#1A2B15] dark:bg-[#1B221E] dark:text-white">
+              <option value="price-asc" className="bg-[#F9FBF7] text-[#1A2B15] dark:bg-[#191F1A] dark:text-[#e2e5e0]">
                 {t('filters.sortPriceAsc')}
               </option>
-              <option value="price-desc" className="bg-white text-[#1A2B15] dark:bg-[#1B221E] dark:text-white">
+              <option value="price-desc" className="bg-[#F9FBF7] text-[#1A2B15] dark:bg-[#191F1A] dark:text-[#e2e5e0]">
                 {t('filters.sortPriceDesc')}
               </option>
             </select>
           </div>
 
           {/* شارة هادئة تعرض عدد المحاصيل المعروضة حالياً */}
-          <div className="h-11 inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-emerald-950/5 dark:bg-white/5 border border-emerald-950/10 dark:border-white/10 text-xs font-semibold text-emerald-900 dark:text-emerald-300 whitespace-nowrap shrink-0">
-            <Package className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+          <div className="h-11 inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-primary-container/70 dark:bg-[#232b24] border border-primary/15 dark:border-[#7BC662]/20 text-xs font-semibold text-primary dark:text-[#7BC662] whitespace-nowrap shrink-0">
+            <Package className="w-3.5 h-3.5 text-primary dark:text-[#7BC662] shrink-0" />
             <span>
               {productsCount} {t('filters.itemsCount')}
             </span>
@@ -91,7 +91,7 @@ export default function CategoryFilters({
               onClick={onResetFilters}
               title={t('filters.resetFilters')}
               aria-label={t('filters.resetFilters')}
-              className="h-11 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border border-emerald-700/20 dark:border-emerald-500/30 text-xs font-bold transition-colors cursor-pointer shrink-0"
+              className="h-11 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl bg-transparent hover:bg-primary-container/70 dark:hover:bg-[#7BC662]/10 text-primary dark:text-[#7BC662] border border-primary/30 dark:border-[#7BC662]/30 text-xs font-bold transition-colors cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{t('filters.resetFilters')}</span>
@@ -101,7 +101,7 @@ export default function CategoryFilters({
       </div>
 
       {/* 2. شريط أزرار تصنيف المحاصيل القابل للتمرير الأفقي بسلاسة على الجوال */}
-      <div className="pt-2.5 border-t border-emerald-950/8 dark:border-emerald-500/15">
+      <div className="pt-2.5 border-t border-primary/10 dark:border-[#7BC662]/15">
         <div className="flex overflow-x-auto no-scrollbar gap-2 pb-0.5">
           {categories.map((category) => {
             const isSelected = selectedCategory === category.id;
@@ -117,8 +117,8 @@ export default function CategoryFilters({
                 aria-pressed={isSelected}
                 className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer select-none ${
                   isSelected
-                    ? 'bg-emerald-700 text-white font-semibold shadow-sm dark:bg-emerald-600'
-                    : 'bg-emerald-950/5 text-emerald-950 hover:bg-emerald-950/10 font-medium dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10'
+                    ? 'bg-primary text-on-primary font-semibold shadow-xs'
+                    : 'bg-primary/5 text-on-surface hover:bg-primary/10 font-medium dark:bg-[#232b24] dark:text-[#d5dbd3] dark:hover:bg-[#2c362d]'
                 }`}
               >
                 {categoryLabel}

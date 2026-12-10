@@ -160,8 +160,8 @@ export default function StorePage({
 
         {/* رسالة توضيحية في حال عدم وجود منتجات مطابقة */}
         {filteredProducts.length === 0 && (
-          <div className="py-14 px-6 text-center flex flex-col items-center justify-center space-y-4 bg-white/80 dark:bg-[#122019]/80 backdrop-blur-md rounded-2xl border border-[#DCE5D8] dark:border-emerald-400/15">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 dark:bg-emerald-500/15 flex items-center justify-center text-primary dark:text-emerald-300">
+          <div className="py-14 px-6 text-center flex flex-col items-center justify-center space-y-4 bg-[#F9FBF7] dark:bg-[#191F1A] rounded-2xl border border-primary/15 dark:border-[#7BC662]/15 shadow-sm">
+            <div className="w-16 h-16 rounded-2xl bg-primary-container dark:bg-[#232b24] flex items-center justify-center text-primary dark:text-[#7BC662]">
               <PackageSearch className="w-8 h-8" />
             </div>
             <div className="space-y-1">
