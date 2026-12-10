@@ -1,9 +1,8 @@
-import { motion } from 'framer-motion';
-import { Sparkles, Search, X, ArrowUpDown, RotateCcw } from 'lucide-react';
+import { Search, X, ArrowUpDown, RotateCcw, Package } from 'lucide-react';
 import { useSettings } from '../../context/SettingsContext';
 import { CATEGORIES } from '../../data/mockData';
 
-// مكوّن أزرار التصفية التحريري مع شريط البحث والترتيب والدوك الزجاجي
+// مكوّن شريط البحث والفلترة والفرز الموحّد لصفحة المتجر بتصميم متناسق مع بطاقات المحاصيل
 export default function CategoryFilters({
   selectedCategory = 'all',
   onSelectCategory = () => {},
@@ -17,79 +16,16 @@ export default function CategoryFilters({
 }) {
   const { t, isEnglish } = useSettings();
 
-  // التحقق من تفعيل أي فلاتر لتحديد حالة زر إعادة الضبط
+  // التحقق من تفعيل أي فلتر أو بحث لإظهار زر إعادة الضبط السريع
   const hasActiveFilters = searchQuery.trim() !== '' || selectedCategory !== 'all' || sortBy !== 'featured';
 
   return (
-    <div className="w-full pb-4 space-y-6">
-      {/* 1. الترويسة التحريرية لقسم المحاصيل مع الشارة والعنوان والوصف والعداد المباشر */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-2">
-          {/* شارة تشكيلة الموسم العلوية بالخلفية الفاتحة المعتمدة */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E9F2E4] dark:bg-[#31691D]/20 text-[#31691D] dark:text-[#7BC662] border border-[#31691D]/20 text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5 text-[#31691D] dark:text-[#7BC662]" />
-            <span>{t('filters.seasonalBadge')}</span>
-          </div>
-
-          {/* العنوان الرئيسي مع عداد المحاصيل المباشر */}
-          <div className="flex items-center flex-wrap gap-3">
-            <h2 className="font-headline-md text-2xl sm:text-3xl text-on-surface font-extrabold tracking-tight">
-              {t('filters.sectionTitle')}
-            </h2>
-            {productsCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E9F2E4] dark:bg-[#31691D]/20 text-[#31691D] dark:text-[#7BC662] border border-[#31691D]/20">
-                {productsCount} {t('filters.itemsCount')}
-              </span>
-            )}
-          </div>
-
-          {/* الوصف التحريري المعمم لكافة المحاصيل الزراعية */}
-          <p className="text-sm text-on-surface-variant dark:text-gray-400 max-w-2xl leading-relaxed">
-            {t('filters.sectionDesc')}
-          </p>
-        </div>
-
-        {/* 2. شريط التصفية الزجاجي المجزأ (Segmented Glass Dock) */}
-        <div className="w-full lg:w-auto overflow-x-auto scrollbar-none py-1">
-          <div className="bg-white/70 dark:bg-[#122019]/70 backdrop-blur-md p-1.5 rounded-2xl border border-[#DCE5D8] dark:border-emerald-400/15 shadow-sm inline-flex items-center gap-1.5 min-w-max">
-            {categories.map((category) => {
-              const isSelected = selectedCategory === category.id;
-              const categoryLabel = isEnglish
-                ? (category.name_en || category.name)
-                : category.name;
-
-              return (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => onSelectCategory(category.id)}
-                  className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none ${
-                    isSelected
-                      ? 'text-[#31691D] dark:text-white font-bold'
-                      : 'text-on-surface-variant dark:text-gray-300 hover:text-on-surface dark:hover:text-white'
-                  }`}
-                >
-                  {/* خلفية التبويب النشط المنزلقة بنعومة باللون المعتمد */}
-                  {isSelected && (
-                    <motion.span
-                      layoutId="activeCategoryTab"
-                      className="absolute inset-0 bg-[#E9F2E4] dark:bg-[#31691D]/30 rounded-xl border border-[#31691D]/20 dark:border-[#7BC662]/30 shadow-xs"
-                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative z-10">{categoryLabel}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* 3. شريط البحث الفوري وقائمة الترتيب الزجاجية المتجاوبة */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
-        {/* حقل البحث الفوري باسم المحصول أو المنطقة أو المواصفات */}
-        <div className="relative flex-1 max-w-md">
-          <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-on-surface-variant dark:text-gray-400">
+    <div className="w-full rounded-2xl bg-white dark:bg-[#1B221E] border border-emerald-950/10 dark:border-emerald-500/20 shadow-sm p-4 space-y-3.5 text-start transition-colors">
+      {/* 1. الصف العلوي: حقل البحث الفوري + قائمة الفرز + شارة عدد المحاصيل */}
+      <div className="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        {/* حقل البحث الفوري مع أيقونة داخلية وزر مسح سريع */}
+        <div className="relative flex-1">
+          <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-emerald-900/50 dark:text-gray-400">
             <Search className="w-4 h-4" />
           </div>
           <input
@@ -97,57 +33,98 @@ export default function CategoryFilters({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={t('filters.searchPlaceholder')}
-            className="w-full ps-10 pe-9 py-2.5 rounded-xl bg-white/75 dark:bg-[#122019]/75 backdrop-blur-md border border-[#DCE5D8] dark:border-emerald-400/15 focus:outline-none focus:border-[#31691D]/50 dark:focus:border-emerald-400/50 text-xs sm:text-sm text-on-surface placeholder:text-on-surface-variant/60 dark:placeholder:text-gray-500 transition-colors shadow-xs"
+            className="w-full h-11 ps-10 pe-10 rounded-xl bg-[#F4F7F2]/70 dark:bg-[#131815] border border-emerald-950/15 dark:border-emerald-500/20 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 dark:focus:border-emerald-400 dark:focus:ring-emerald-400/20 text-xs sm:text-sm text-[#1A2B15] dark:text-white placeholder:text-[#556650]/70 dark:placeholder:text-gray-400 transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
-              aria-label="مسح البحث"
-              className="absolute inset-y-0 end-0 flex items-center pe-3 text-on-surface-variant hover:text-on-surface dark:text-gray-400 dark:hover:text-white cursor-pointer"
+              aria-label={isEnglish ? 'Clear search' : 'مسح البحث'}
+              className="absolute inset-y-0 end-0 flex items-center pe-3 text-[#556650] hover:text-emerald-800 dark:text-gray-400 dark:hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
         </div>
 
-        {/* قائمة ترتيب المنتجات وزر إعادة الضبط السريع */}
-        <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
-          <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/75 dark:bg-[#122019]/75 backdrop-blur-md border border-[#DCE5D8] dark:border-emerald-400/15 shadow-xs">
-            <ArrowUpDown className="w-3.5 h-3.5 text-[#31691D] dark:text-[#7BC662]" />
-            <label htmlFor="products-sort-select" className="text-xs text-on-surface-variant dark:text-gray-400 font-medium hidden md:inline">
+        {/* قائمة الفرز وعداد النتائج وزر إعادة الضبط بنفس ارتفاع حقل البحث */}
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+          {/* قائمة الفرز المتطابقة بارتفاع وشكل حقل البحث */}
+          <div className="flex-1 sm:flex-none h-11 inline-flex items-center gap-2 px-3.5 rounded-xl bg-[#F4F7F2]/70 dark:bg-[#131815] border border-emerald-950/15 dark:border-emerald-500/20 focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-600/15 transition-all">
+            <ArrowUpDown className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+            <label
+              htmlFor="products-sort-select"
+              className="text-xs text-[#556650] dark:text-gray-400 font-medium hidden lg:inline whitespace-nowrap"
+            >
               {t('filters.sortByLabel')}
             </label>
             <select
               id="products-sort-select"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value)}
-              className="bg-transparent text-xs sm:text-sm font-semibold text-on-surface dark:text-gray-200 focus:outline-none cursor-pointer pe-2"
+              className="w-full sm:w-auto bg-transparent text-xs sm:text-sm font-semibold text-[#1A2B15] dark:text-gray-100 focus:outline-none cursor-pointer pe-1"
             >
-              <option value="featured" className="bg-surface text-on-surface dark:bg-[#0d1812] dark:text-white">
+              <option value="featured" className="bg-white text-[#1A2B15] dark:bg-[#1B221E] dark:text-white">
                 {t('filters.sortFeatured')}
               </option>
-              <option value="price-asc" className="bg-surface text-on-surface dark:bg-[#0d1812] dark:text-white">
+              <option value="price-asc" className="bg-white text-[#1A2B15] dark:bg-[#1B221E] dark:text-white">
                 {t('filters.sortPriceAsc')}
               </option>
-              <option value="price-desc" className="bg-surface text-on-surface dark:bg-[#0d1812] dark:text-white">
+              <option value="price-desc" className="bg-white text-[#1A2B15] dark:bg-[#1B221E] dark:text-white">
                 {t('filters.sortPriceDesc')}
               </option>
             </select>
           </div>
 
-          {/* زر إعادة ضبط الفلاتر السريع عند تفعيل بحث أو فئة محددة */}
+          {/* شارة هادئة تعرض عدد المحاصيل المعروضة حالياً */}
+          <div className="h-11 inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-emerald-950/5 dark:bg-white/5 border border-emerald-950/10 dark:border-white/10 text-xs font-semibold text-emerald-900 dark:text-emerald-300 whitespace-nowrap shrink-0">
+            <Package className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+            <span>
+              {productsCount} {t('filters.itemsCount')}
+            </span>
+          </div>
+
+          {/* زر إعادة ضبط الفلاتر السريع عند تفعيل البحث أو التصنيف */}
           {hasActiveFilters && (
             <button
               type="button"
               onClick={onResetFilters}
               title={t('filters.resetFilters')}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-container-high/70 hover:bg-surface-container-high dark:bg-[#1f372c] dark:hover:bg-emerald-900/60 text-primary dark:text-emerald-300 text-xs font-semibold transition-colors cursor-pointer border border-emerald-900/10 dark:border-emerald-400/15"
+              aria-label={t('filters.resetFilters')}
+              className="h-11 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border border-emerald-700/20 dark:border-emerald-500/30 text-xs font-bold transition-colors cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{t('filters.resetFilters')}</span>
             </button>
           )}
+        </div>
+      </div>
+
+      {/* 2. شريط أزرار تصنيف المحاصيل القابل للتمرير الأفقي بسلاسة على الجوال */}
+      <div className="pt-2.5 border-t border-emerald-950/8 dark:border-emerald-500/15">
+        <div className="flex overflow-x-auto no-scrollbar gap-2 pb-0.5">
+          {categories.map((category) => {
+            const isSelected = selectedCategory === category.id;
+            const categoryLabel = isEnglish
+              ? (category.name_en || category.name)
+              : category.name;
+
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => onSelectCategory(category.id)}
+                aria-pressed={isSelected}
+                className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm transition-all cursor-pointer select-none ${
+                  isSelected
+                    ? 'bg-emerald-700 text-white font-semibold shadow-sm dark:bg-emerald-600'
+                    : 'bg-emerald-950/5 text-emerald-950 hover:bg-emerald-950/10 font-medium dark:bg-white/5 dark:text-gray-200 dark:hover:bg-white/10'
+                }`}
+              >
+                {categoryLabel}
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
